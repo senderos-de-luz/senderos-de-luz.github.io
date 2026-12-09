@@ -1,0 +1,16 @@
+{
+  "textos": [
+    {
+      "titulo": "Bienvenida al sendero",
+      "fecha": "2026-12-09",
+      "imagen": "",
+      "contenido": "Este es el primer texto de Senderos de Luz. Puedes editarlo o borrarlo desde el panel de Pages CMS.\n\nCada día es una oportunidad para dar un paso más, aunque sea pequeño. La luz no siempre llega de golpe: a veces se va abriendo camino poco a poco."
+    },
+    {
+      "titulo": "Pequeñas luces",
+      "fecha": "2026-12-08",
+      "imagen": "",
+      "contenido": "Una palabra amable, un respiro profundo, un paseo al atardecer. Las pequeñas luces del día también iluminan el camino."
+    }
+  ]
+}
