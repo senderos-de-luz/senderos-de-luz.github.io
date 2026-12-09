@@ -1,0 +1,70 @@
+media:
+  input: img
+  output: /img
+
+content:
+  - name: configuracion
+    label: Contenido general (Quiénes somos, Rezos, Redes, Contacto)
+    path: datos.json
+    type: file
+    fields:
+      - name: titulo
+        label: Título principal
+        type: string
+        default: "Senderos de Luz"
+      - name: subtitulo
+        label: Subtítulo de portada
+        type: string
+        default: "Un lugar para caminar despacio, leer y encontrar luz."
+      - name: quienes_somos
+        label: Quiénes somos
+        type: object
+        fields:
+          - name: foto
+            label: Foto (opcional)
+            type: image
+          - name: alt
+            label: Descripción de la foto
+            type: string
+          - name: texto
+            label: Texto de Quiénes somos
+            type: text
+      - name: rezos_poderosos
+        label: Rezos poderosos
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Título del rezo
+            type: string
+            required: true
+          - name: intencion
+            label: Intención o subtítulo (opcional)
+            type: string
+          - name: texto
+            label: Texto del rezo
+            type: text
+            required: true
+      - name: redes_sociales
+        label: Redes sociales
+        type: object
+        list: true
+        fields:
+          - name: nombre
+            label: Nombre de la red (ej. YouTube, Instagram)
+            type: string
+            required: true
+          - name: url
+            label: Enlace completo (https://...)
+            type: string
+            required: true
+      - name: contacto
+        label: Contacto
+        type: object
+        fields:
+          - name: mensaje
+            label: Mensaje de contacto
+            type: string
+          - name: email
+            label: Correo electrónico
+            type: string
