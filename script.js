@@ -69,9 +69,15 @@ async function pintarTextos() {
       </div>
     </article>`).join("");
 
+  activarLeerMas(cont);
+}
+
+// Botón "Leer más" para las tarjetas con texto largo
+function activarLeerMas(cont) {
   cont.querySelectorAll(".tarjeta").forEach(tarjeta => {
     const boton = tarjeta.querySelector(".leer-mas");
     const resumen = tarjeta.querySelector(".resumen");
+    if (!boton || !resumen) return;
     // Si el texto es corto, no hace falta el botón
     if (resumen.scrollHeight <= resumen.clientHeight + 2) boton.hidden = true;
     boton.addEventListener("click", () => {
@@ -79,6 +85,51 @@ async function pintarTextos() {
       boton.textContent = abierta ? "Leer menos" : "Leer más";
     });
   });
+}
+
+// ---------- Rezos poderosos ----------
+async function pintarRezos() {
+  const cont = document.getElementById("listaRezos");
+  const datos = await cargar("contenido/rezos.json");
+  const lista = datos && datos.rezos ? datos.rezos.filter(r => r.titulo) : [];
+  if (!lista.length) {
+    cont.innerHTML = '<p class="cargando">Pronto habrá nuevos rezos ✦</p>';
+    return;
+  }
+  cont.innerHTML = lista.map(r => `
+    <article class="tarjeta">
+      ${r.imagen ? `<img src="${encodeURI(r.imagen)}" alt="${escapar(r.titulo)}" loading="lazy">` : ""}
+      <div class="tarjeta-cuerpo">
+        <h3>${escapar(r.titulo)}</h3>
+        ${r.intencion ? `<div class="fecha">${escapar(r.intencion)}</div>` : ""}
+        <div class="resumen">${aParrafos(r.texto)}</div>
+        <button class="leer-mas" type="button">Leer más</button>
+      </div>
+    </article>`).join("");
+  activarLeerMas(cont);
+}
+
+// ---------- Historias paranormales ----------
+async function pintarHistorias() {
+  const cont = document.getElementById("listaHistorias");
+  const datos = await cargar("contenido/historias.json");
+  const lista = datos && datos.historias ? datos.historias.filter(h => h.titulo) : [];
+  if (!lista.length) {
+    cont.innerHTML = '<p class="cargando">Pronto habrá nuevas historias ✦</p>';
+    return;
+  }
+  lista.sort((a, b) => new Date(b.fecha || 0) - new Date(a.fecha || 0));
+  cont.innerHTML = lista.map(h => `
+    <article class="tarjeta">
+      ${h.imagen ? `<img src="${encodeURI(h.imagen)}" alt="${escapar(h.titulo)}" loading="lazy">` : ""}
+      <div class="tarjeta-cuerpo">
+        <h3>${escapar(h.titulo)}</h3>
+        <div class="fecha">${formatearFecha(h.fecha)}</div>
+        <div class="resumen">${aParrafos(h.texto)}</div>
+        <button class="leer-mas" type="button">Leer más</button>
+      </div>
+    </article>`).join("");
+  activarLeerMas(cont);
 }
 
 // ---------- Cursos ----------
@@ -113,6 +164,37 @@ async function pintarCursos() {
   }).join("");
 }
 
+// ---------- Consultas ----------
+async function pintarConsultas() {
+  const cont = document.getElementById("listaConsultas");
+  const intro = document.getElementById("introConsultas");
+  const datos = await cargar("contenido/consultas.json");
+  if (datos && datos.introduccion) {
+    intro.innerHTML = aParrafos(datos.introduccion);
+    intro.hidden = false;
+  }
+  const lista = datos && datos.consultas ? datos.consultas.filter(c => c.titulo) : [];
+  if (!lista.length) {
+    cont.innerHTML = '<p class="cargando">Pronto habrá información sobre consultas ✦</p>';
+    return;
+  }
+  cont.innerHTML = lista.map(c => {
+    const enlace = enlaceSeguro(c.enlace);
+    const datosConsulta = [c.duracion, c.precio].filter(Boolean)
+      .map(d => `<div class="fecha">${escapar(d)}</div>`).join("");
+    return `
+    <article class="tarjeta">
+      ${c.imagen ? `<img src="${encodeURI(c.imagen)}" alt="${escapar(c.titulo)}" loading="lazy">` : ""}
+      <div class="tarjeta-cuerpo">
+        <h3>${escapar(c.titulo)}</h3>
+        ${datosConsulta}
+        ${aParrafos(c.descripcion)}
+        ${enlace ? `<a class="boton" style="margin-top:12px;padding:10px 26px;font-size:.95rem" href="${escapar(enlace)}" target="_blank" rel="noopener">${escapar(c.texto_boton || "Pedir consulta")}</a>` : ""}
+      </div>
+    </article>`;
+  }).join("");
+}
+
 // ---------- Galería ----------
 async function pintarGaleria() {
   const cont = document.getElementById("listaGaleria");
@@ -138,7 +220,21 @@ async function pintarGaleria() {
   });
 }
 
-// ---------- Sobre mí y Contacto ----------
+// ---------- Redes sociales ----------
+async function pintarRedes() {
+  const cont = document.getElementById("listaRedes");
+  const datos = await cargar("contenido/redes.json");
+  const lista = datos && datos.redes ? datos.redes.filter(r => r.nombre && enlaceSeguro(r.enlace)) : [];
+  if (!lista.length) {
+    cont.innerHTML = '<p class="cargando">Pronto estaremos en redes ✦</p>';
+    return;
+  }
+  cont.innerHTML = lista.map(r =>
+    `<a class="boton" href="${escapar(enlaceSeguro(r.enlace))}" target="_blank" rel="noopener">${escapar(r.nombre)}</a>`
+  ).join("");
+}
+
+// ---------- Sobre nosotros y Contacto ----------
 async function pintarSobreMi() {
   const datos = await cargar("contenido/sobre-mi.json");
   if (!datos) return;
@@ -180,7 +276,11 @@ document.getElementById("anio").textContent = new Date().getFullYear();
 
 pintarInicio();
 pintarTextos();
+pintarRezos();
+pintarHistorias();
 pintarCursos();
+pintarConsultas();
 pintarGaleria();
 pintarSobreMi();
+pintarRedes();
 pintarContacto();
