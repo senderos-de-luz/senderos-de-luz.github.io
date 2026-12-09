@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Senderos de Luz</title>
+  <meta name="description" content="Senderos de Luz: reflexiones, textos y fotos para el camino.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <a href="#inicio" class="logo">✦ Senderos de Luz</a>
+    <button class="menu-boton" id="menuBoton" aria-label="Abrir menú">☰</button>
+    <nav id="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#textos">Textos</a>
+      <a href="#galeria">Galería</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-contenido">
+        <h1 id="heroTitulo">Senderos de Luz</h1>
+        <p id="heroSubtitulo" class="subtitulo">Un lugar para caminar despacio, leer y encontrar luz.</p>
+        <a href="#textos" class="boton">Leer los textos</a>
+      </div>
+    </section>
+
+    <section id="textos" class="seccion">
+      <h2>Textos y reflexiones</h2>
+      <div id="listaTextos" class="rejilla-textos"><p class="cargando">Cargando…</p></div>
+    </section>
+
+    <section id="galeria" class="seccion alterna">
+      <h2>Galería</h2>
+      <div id="listaGaleria" class="rejilla-fotos"><p class="cargando">Cargando…</p></div>
+    </section>
+
+    <section id="sobre-mi" class="seccion">
+      <h2>Sobre mí</h2>
+      <div class="sobre-mi">
+        <img id="sobreFoto" alt="" hidden>
+        <div id="sobreTexto"></div>
+      </div>
+    </section>
+
+    <section id="contacto" class="seccion alterna">
+      <h2>Contacto</h2>
+      <div id="contactoTexto" class="centrado"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>✦ Senderos de Luz ✦ <span id="anio"></span></p>
+  </footer>
+
+  <div id="visor" class="visor" hidden>
+    <button class="visor-cerrar" aria-label="Cerrar">×</button>
+    <figure>
+      <img id="visorImg" alt="">
+      <figcaption id="visorPie"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
