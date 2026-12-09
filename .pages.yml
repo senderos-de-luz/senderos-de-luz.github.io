@@ -1,3 +1,6 @@
+# Configuración del panel de edición (Pages CMS) para "Senderos de Luz"
+# Pages CMS lee este archivo y crea formularios fáciles para editar la web.
+
 media:
   input: imagenes
   output: imagenes
@@ -42,6 +45,42 @@ content:
           - name: contenido
             label: Texto (deja una línea en blanco entre párrafos)
             type: text
+
+  - name: cursos
+    label: Cursos
+    type: file
+    path: contenido/cursos.json
+    format: json
+    fields:
+      - name: cursos
+        label: Cursos
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Título del curso
+            type: string
+          - name: imagen
+            label: Imagen (opcional)
+            type: image
+          - name: cuando
+            label: Fecha y horario (ej. Sábados de 10:00 a 12:00)
+            type: string
+          - name: lugar
+            label: Lugar o modalidad (ej. Online, Presencial)
+            type: string
+          - name: precio
+            label: Precio (ej. Gratis, 20 €)
+            type: string
+          - name: descripcion
+            label: Descripción (deja una línea en blanco entre párrafos)
+            type: text
+          - name: enlace
+            label: Enlace para apuntarse o más información (opcional, empieza por https://)
+            type: string
+          - name: texto_boton
+            label: Texto del botón (ej. Apuntarme)
+            type: string
 
   - name: galeria
     label: Galería de fotos
