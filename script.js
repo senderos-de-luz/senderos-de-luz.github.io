@@ -81,6 +81,38 @@ async function pintarTextos() {
   });
 }
 
+// ---------- Cursos ----------
+// Solo se admiten enlaces web, de correo o de teléfono
+function enlaceSeguro(url) {
+  const u = String(url || "").trim();
+  return /^(https?:\/\/|mailto:|tel:)/i.test(u) ? u : "";
+}
+
+async function pintarCursos() {
+  const cont = document.getElementById("listaCursos");
+  const datos = await cargar("contenido/cursos.json");
+  const lista = datos && datos.cursos ? datos.cursos.filter(c => c.titulo) : [];
+  if (!lista.length) {
+    cont.innerHTML = '<p class="cargando">Pronto habrá nuevos cursos ✦</p>';
+    return;
+  }
+  cont.innerHTML = lista.map(c => {
+    const enlace = enlaceSeguro(c.enlace);
+    const datosCurso = [c.cuando, c.lugar, c.precio].filter(Boolean)
+      .map(d => `<div class="fecha">${escapar(d)}</div>`).join("");
+    return `
+    <article class="tarjeta">
+      ${c.imagen ? `<img src="${encodeURI(c.imagen)}" alt="${escapar(c.titulo)}" loading="lazy">` : ""}
+      <div class="tarjeta-cuerpo">
+        <h3>${escapar(c.titulo)}</h3>
+        ${datosCurso}
+        ${aParrafos(c.descripcion)}
+        ${enlace ? `<a class="boton" style="margin-top:12px;padding:10px 26px;font-size:.95rem" href="${escapar(enlace)}" target="_blank" rel="noopener">${escapar(c.texto_boton || "Más información")}</a>` : ""}
+      </div>
+    </article>`;
+  }).join("");
+}
+
 // ---------- Galería ----------
 async function pintarGaleria() {
   const cont = document.getElementById("listaGaleria");
@@ -148,6 +180,7 @@ document.getElementById("anio").textContent = new Date().getFullYear();
 
 pintarInicio();
 pintarTextos();
+pintarCursos();
 pintarGaleria();
 pintarSobreMi();
 pintarContacto();
