@@ -9,6 +9,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos.css">
+  <style>
+    /* Ajustes añadidos: centrado, redes sociales y menú con más apartados */
+    .centrado { margin-left: auto; margin-right: auto; }
+    .redes { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .redes .boton { padding: 12px 28px; }
+    #introConsultas { margin-bottom: 30px; }
+    @media (max-width: 1200px) {
+      .menu-boton { display: block; }
+      nav {
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; gap: 0;
+        background: var(--crema);
+        box-shadow: 0 8px 12px rgba(0, 0, 0, 0.08);
+        display: none;
+      }
+      nav.abierto { display: flex; }
+      nav a { padding: 14px 24px; border-top: 1px solid var(--crema-oscuro); }
+    }
+  </style>
 </head>
 <body>
 
@@ -18,9 +37,13 @@
     <nav id="menu">
       <a href="#inicio">Inicio</a>
       <a href="#textos">Textos</a>
+      <a href="#rezos">Rezos</a>
+      <a href="#historias">Historias</a>
       <a href="#cursos">Cursos</a>
+      <a href="#consultas">Consultas</a>
       <a href="#galeria">Galería</a>
-      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#sobre-nosotros">Sobre nosotros</a>
+      <a href="#redes">Redes</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </header>
@@ -39,22 +62,43 @@
       <div id="listaTextos" class="rejilla-textos"><p class="cargando">Cargando…</p></div>
     </section>
 
+    <section id="rezos" class="seccion alterna">
+      <h2>Rezos poderosos</h2>
+      <div id="listaRezos" class="rejilla-textos"><p class="cargando">Cargando…</p></div>
+    </section>
+
+    <section id="historias" class="seccion">
+      <h2>Historias paranormales</h2>
+      <div id="listaHistorias" class="rejilla-textos"><p class="cargando">Cargando…</p></div>
+    </section>
+
     <section id="cursos" class="seccion alterna">
       <h2>Cursos</h2>
       <div id="listaCursos" class="rejilla-textos"><p class="cargando">Cargando…</p></div>
     </section>
 
-    <section id="galeria" class="seccion">
+    <section id="consultas" class="seccion">
+      <h2>Consultas</h2>
+      <div id="introConsultas" class="centrado" hidden></div>
+      <div id="listaConsultas" class="rejilla-textos"><p class="cargando">Cargando…</p></div>
+    </section>
+
+    <section id="galeria" class="seccion alterna">
       <h2>Galería</h2>
       <div id="listaGaleria" class="rejilla-fotos"><p class="cargando">Cargando…</p></div>
     </section>
 
-    <section id="sobre-mi" class="seccion alterna">
-      <h2>Sobre mí</h2>
+    <section id="sobre-nosotros" class="seccion">
+      <h2>Sobre nosotros</h2>
       <div class="sobre-mi">
         <img id="sobreFoto" alt="" hidden>
         <div id="sobreTexto"></div>
       </div>
+    </section>
+
+    <section id="redes" class="seccion alterna">
+      <h2>Redes sociales</h2>
+      <div id="listaRedes" class="redes"><p class="cargando">Cargando…</p></div>
     </section>
 
     <section id="contacto" class="seccion">
