@@ -46,30 +46,6 @@ content:
             label: Texto (deja una línea en blanco entre párrafos)
             type: text
 
-  - name: rezos
-    label: Rezos poderosos
-    type: file
-    path: contenido/rezos.json
-    format: json
-    fields:
-      - name: rezos
-        label: Rezos
-        type: object
-        list: true
-        fields:
-          - name: titulo
-            label: Título del rezo
-            type: string
-          - name: intencion
-            label: Para qué sirve (ej. Protección, Gratitud)
-            type: string
-          - name: imagen
-            label: Imagen (opcional)
-            type: image
-          - name: texto
-            label: Texto del rezo (deja una línea en blanco entre párrafos)
-            type: text
-
   - name: historias
     label: Historias paranormales
     type: file
