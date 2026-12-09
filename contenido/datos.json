@@ -1,0 +1,34 @@
+{
+  "titulo": "Senderos de Luz",
+  "subtitulo": "Un lugar para caminar despacio, leer y encontrar luz.",
+  "quienes_somos": {
+    "foto": "",
+    "alt": "Equipo de Senderos de Luz",
+    "texto": "Somos un espacio dedicado a compartir reflexiones, acompañamiento espiritual, rezos y palabras de calma para el camino."
+  },
+  "rezos_poderosos": [
+    {
+      "titulo": "Oración de luz y protección",
+      "intencion": "Para pedir paz, claridad y amparo en el hogar",
+      "texto": "Que la luz serene nuestros pensamientos, disipe cualquier sombra y guíe cada paso con calma, fe y esperanza."
+    }
+  ],
+  "redes_sociales": [
+    {
+      "nombre": "YouTube",
+      "url": "https://youtube.com"
+    },
+    {
+      "nombre": "Instagram",
+      "url": "https://instagram.com"
+    },
+    {
+      "nombre": "Facebook",
+      "url": "https://facebook.com"
+    }
+  ],
+  "contacto": {
+    "mensaje": "Si deseas escribirnos o compartir una intención, puedes hacerlo aquí:",
+    "email": "contacto@ejemplo.com"
+  }
+}
