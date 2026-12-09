@@ -46,6 +46,54 @@ content:
             label: Texto (deja una línea en blanco entre párrafos)
             type: text
 
+  - name: rezos
+    label: Rezos poderosos
+    type: file
+    path: contenido/rezos.json
+    format: json
+    fields:
+      - name: rezos
+        label: Rezos
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Título del rezo
+            type: string
+          - name: intencion
+            label: Para qué sirve (ej. Protección, Gratitud)
+            type: string
+          - name: imagen
+            label: Imagen (opcional)
+            type: image
+          - name: texto
+            label: Texto del rezo (deja una línea en blanco entre párrafos)
+            type: text
+
+  - name: historias
+    label: Historias paranormales
+    type: file
+    path: contenido/historias.json
+    format: json
+    fields:
+      - name: historias
+        label: Historias
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Título de la historia
+            type: string
+          - name: fecha
+            label: Fecha
+            type: date
+          - name: imagen
+            label: Imagen (opcional)
+            type: image
+          - name: texto
+            label: Historia (deja una línea en blanco entre párrafos)
+            type: text
+
   - name: cursos
     label: Cursos
     type: file
@@ -82,6 +130,42 @@ content:
             label: Texto del botón (ej. Apuntarme)
             type: string
 
+  - name: consultas
+    label: Consultas
+    type: file
+    path: contenido/consultas.json
+    format: json
+    fields:
+      - name: introduccion
+        label: Texto de presentación (opcional)
+        type: text
+      - name: consultas
+        label: Tipos de consulta
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Nombre de la consulta
+            type: string
+          - name: imagen
+            label: Imagen (opcional)
+            type: image
+          - name: duracion
+            label: Duración (ej. 30 minutos)
+            type: string
+          - name: precio
+            label: Precio (ej. Gratis, 20 €)
+            type: string
+          - name: descripcion
+            label: Descripción (deja una línea en blanco entre párrafos)
+            type: text
+          - name: enlace
+            label: Enlace para pedir cita (ej. https://wa.me/34600000000)
+            type: string
+          - name: texto_boton
+            label: Texto del botón (ej. Pedir consulta)
+            type: string
+
   - name: galeria
     label: Galería de fotos
     type: file
@@ -101,7 +185,7 @@ content:
             type: string
 
   - name: sobre-mi
-    label: Sobre mí
+    label: Sobre nosotros
     type: file
     path: contenido/sobre-mi.json
     format: json
@@ -112,6 +196,24 @@ content:
       - name: texto
         label: Texto
         type: text
+
+  - name: redes
+    label: Redes sociales
+    type: file
+    path: contenido/redes.json
+    format: json
+    fields:
+      - name: redes
+        label: Redes sociales
+        type: object
+        list: true
+        fields:
+          - name: nombre
+            label: Nombre de la red (ej. Instagram, Facebook, YouTube)
+            type: string
+          - name: enlace
+            label: Enlace (empieza por https://)
+            type: string
 
   - name: contacto
     label: Contacto
