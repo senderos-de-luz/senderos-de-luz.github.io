@@ -1,0 +1,14 @@
+{
+  "introduccion": "Aquí puedes explicar cómo funcionan las consultas y cómo ponerse en contacto.",
+  "consultas": [
+    {
+      "titulo": "Consulta de ejemplo",
+      "imagen": "",
+      "duracion": "30 minutos",
+      "precio": "Consultar",
+      "descripcion": "Describe aquí en qué consiste esta consulta.\n\nEdita o borra este ejemplo desde el panel de Pages CMS, en la sección «Consultas».",
+      "enlace": "",
+      "texto_boton": "Pedir consulta"
+    }
+  ]
+}
