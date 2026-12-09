@@ -1,0 +1,94 @@
+media:
+  input: imagenes
+  output: imagenes
+
+content:
+  - name: inicio
+    label: Página de inicio
+    type: file
+    path: contenido/inicio.json
+    format: json
+    fields:
+      - name: titulo
+        label: Título principal
+        type: string
+      - name: subtitulo
+        label: Frase de bienvenida
+        type: string
+      - name: imagen_fondo
+        label: Imagen de fondo (opcional)
+        type: image
+
+  - name: textos
+    label: Textos y reflexiones
+    type: file
+    path: contenido/textos.json
+    format: json
+    fields:
+      - name: textos
+        label: Textos
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: fecha
+            label: Fecha
+            type: date
+          - name: imagen
+            label: Imagen (opcional)
+            type: image
+          - name: contenido
+            label: Texto (deja una línea en blanco entre párrafos)
+            type: text
+
+  - name: galeria
+    label: Galería de fotos
+    type: file
+    path: contenido/galeria.json
+    format: json
+    fields:
+      - name: fotos
+        label: Fotos
+        type: object
+        list: true
+        fields:
+          - name: foto
+            label: Foto
+            type: image
+          - name: descripcion
+            label: Descripción
+            type: string
+
+  - name: sobre-mi
+    label: Sobre mí
+    type: file
+    path: contenido/sobre-mi.json
+    format: json
+    fields:
+      - name: foto
+        label: Foto (opcional)
+        type: image
+      - name: texto
+        label: Texto
+        type: text
+
+  - name: contacto
+    label: Contacto
+    type: file
+    path: contenido/contacto.json
+    format: json
+    fields:
+      - name: texto
+        label: Mensaje
+        type: text
+      - name: email
+        label: Correo electrónico
+        type: string
+      - name: nombre_redes
+        label: Nombre del enlace de redes (ej. Instagram)
+        type: string
+      - name: enlace_redes
+        label: Enlace de redes
+        type: string
