@@ -1,1 +1,10 @@
-
+{
+  "cursos": [
+    {
+      "titulo": "Tarot ancestral básico ",
+      "imagen": "imagenes/il_fullxfull.5060157192_89va.jpg",
+      "lugar": "On line",
+      "descripcion": "​¿Quieres dar tus primeros pasos en el mundo del tarot de forma clara, ordenada y accesible? Te invitamos a participar en nuestro Curso de Tarot Ancestral Básico, diseñado para acompañarte desde cero en el descubrimiento de su historia, simbolismo y mensaje práctico.\n\n​📅 Duración y formato:\n\n​1 semana de formación intensiva y amena.\n\n​1 hora cada día, ideal para integrar en tu rutina sin prisas ni sobrecargas.\n\n​🌱 ¿Qué aprenderás?\n\n​Origen, tradición y esencia del tarot ancestral.\n\n​Estructura general del mazo y claves de lectura simbólica.\n\n​Comprensión práctica de los arcanos y sus mensajes para la reflexión y el autoconocimiento.\n\n​Primeros ejercicios y tiradas sencillas con un enfoque claro y respetuoso.\n\n​🎓 Certificado de aprovechamiento:\n\nAl completar el curso recibirás tu certificado de aprovechamiento"
+    }
+  ]
+}
