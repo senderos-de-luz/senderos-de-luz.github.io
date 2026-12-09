@@ -87,28 +87,6 @@ function activarLeerMas(cont) {
   });
 }
 
-// ---------- Rezos poderosos ----------
-async function pintarRezos() {
-  const cont = document.getElementById("listaRezos");
-  const datos = await cargar("contenido/rezos.json");
-  const lista = datos && datos.rezos ? datos.rezos.filter(r => r.titulo) : [];
-  if (!lista.length) {
-    cont.innerHTML = '<p class="cargando">Pronto habrá nuevos rezos ✦</p>';
-    return;
-  }
-  cont.innerHTML = lista.map(r => `
-    <article class="tarjeta">
-      ${r.imagen ? `<img src="${encodeURI(r.imagen)}" alt="${escapar(r.titulo)}" loading="lazy">` : ""}
-      <div class="tarjeta-cuerpo">
-        <h3>${escapar(r.titulo)}</h3>
-        ${r.intencion ? `<div class="fecha">${escapar(r.intencion)}</div>` : ""}
-        <div class="resumen">${aParrafos(r.texto)}</div>
-        <button class="leer-mas" type="button">Leer más</button>
-      </div>
-    </article>`).join("");
-  activarLeerMas(cont);
-}
-
 // ---------- Historias paranormales ----------
 async function pintarHistorias() {
   const cont = document.getElementById("listaHistorias");
@@ -276,7 +254,6 @@ document.getElementById("anio").textContent = new Date().getFullYear();
 
 pintarInicio();
 pintarTextos();
-pintarRezos();
 pintarHistorias();
 pintarCursos();
 pintarConsultas();
