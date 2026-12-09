@@ -2,6 +2,9 @@
   "redes": [
     {
       "nombre": "Youtube"
+    },
+    {
+      "nombre": "Instagram"
     }
   ]
 }
