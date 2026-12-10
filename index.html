@@ -118,5 +118,22 @@
   <script src="visitas.js"></script>
   <script data-goatcounter="https://senderos-de-luz.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
+
+       
+<audio id="musica" loop src="musica.mp3"></audio>
+<button id="botonMusica" class="boton" style="position:fixed;bottom:16px;right:16px;z-index:50;padding:10px 16px">🎵 Música</button>
+<script>
+  const musica = document.getElementById("musica");
+  const botonMusica = document.getElementById("botonMusica");
+  botonMusica.addEventListener("click", () => {
+    if (musica.paused) {
+      musica.play();
+      botonMusica.textContent = "⏸ Pausar";
+    } else {
+      musica.pause();
+      botonMusica.textContent = "🎵 Música";
+    }
+  });
+</script> 
 </body>
 </html>
