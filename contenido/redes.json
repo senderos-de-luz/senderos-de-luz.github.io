@@ -1,19 +1,19 @@
 {
   "redes": [
     {
-      "nombre": "YOUTUBE",
+      "nombre": "Youtube",
       "enlace": "https://youtube.com/@tcivocesdelmasalla?si=Bcwc7dtNIvgTE5PU"
     },
     {
-      "nombre": "FACEBOOK",
+      "nombre": "Facebook",
       "enlace": "https://www.facebook.com/share/g/1HphXfbTGR/"
     },
     {
-      "nombre": "APARATOLOGÍA ",
+      "nombre": "Aparatología ",
       "enlace": "https://youtu.be/kf8SNHP5ZiU?is=P-fAceUNxNyv4UhF"
     },
     {
-      "nombre": "ENTREVISTA CON DANIEL BARRIOS",
+      "nombre": "Entrevista con Daniel Barrios ",
       "enlace": "https://youtu.be/vPdmGQMYZrc?is=6u_RQWEfLOOaFBiT"
     }
   ]
