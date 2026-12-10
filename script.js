@@ -250,7 +250,7 @@ visor.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") visor.hidden = true; });
 
-document.getElementById("anio").textContent = new Date().getFullYear();
+document.getElementById("anio").textContent = "2020–" + new Date().getFullYear();
 
 pintarInicio();
 pintarTextos();
