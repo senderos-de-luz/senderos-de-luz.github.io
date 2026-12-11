@@ -209,3 +209,30 @@ content:
       - name: enlace_redes
         label: Enlace de redes
         type: string
+        
+  - name: libros
+    label: Libros
+    type: file
+    path: contenido/libros.json
+    format: json
+    fields:
+      - name: libros
+        label: Libros
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Título del libro
+            type: string
+          - name: autor
+            label: Autor
+            type: string
+          - name: imagen
+            label: Portada (opcional)
+            type: image
+          - name: descripcion
+            label: Descripción (deja una línea en blanco entre párrafos)
+            type: text
+          - name: pdf
+            label: Archivo PDF del libro
+            type: file
