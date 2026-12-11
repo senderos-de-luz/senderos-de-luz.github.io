@@ -284,3 +284,4 @@ pintarGaleria();
 pintarSobreMi();
 pintarRedes();
 pintarContacto();
+pintarLibros();
