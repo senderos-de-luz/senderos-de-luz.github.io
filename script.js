@@ -247,7 +247,7 @@ async function pintarLibros() {
     return;
   }
   cont.innerHTML = lista.map(l => {
-    const pdf = enlaceSeguro(l.pdf) ? encodeURI(l.pdf) : "";
+        const pdf = l.pdf ? encodeURI(l.pdf) : "";
     return `
     <article class="tarjeta">
       ${l.imagen ? `<img src="${encodeURI(l.imagen)}" alt="${escapar(l.titulo)}" loading="lazy">` : ""}
