@@ -237,7 +237,7 @@ async function pintarContacto() {
   document.getElementById("contactoTexto").innerHTML = html;
 }
 
- // ---------- Libros ----------
+// ---------- Libros ----------
 async function pintarLibros() {
   const cont = document.getElementById("listaLibros");
   const datos = await cargar("contenido/libros.json");
@@ -259,8 +259,9 @@ async function pintarLibros() {
       </div>
     </article>`;
   }).join("");
-} // ---------- Menú móvil y visor ----------
+}
 
+// ---------- Menú móvil y visor ----------
 document.getElementById("menuBoton").addEventListener("click", () => {
   document.getElementById("menu").classList.toggle("abierto");
 });
