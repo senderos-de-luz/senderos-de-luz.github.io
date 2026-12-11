@@ -237,7 +237,8 @@ async function pintarContacto() {
   document.getElementById("contactoTexto").innerHTML = html;
 }
 
-// ---------- Menú móvil y visor ----------
+// ---------- Libros ----------   // ---------- Menú móvil y visor ----------
+pintarLibros();
 document.getElementById("menuBoton").addEventListener("click", () => {
   document.getElementById("menu").classList.toggle("abierto");
 });
