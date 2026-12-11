@@ -237,8 +237,30 @@ async function pintarContacto() {
   document.getElementById("contactoTexto").innerHTML = html;
 }
 
-// ---------- Libros ----------   // ---------- Menú móvil y visor ----------
-pintarLibros();
+ // ---------- Libros ----------
+async function pintarLibros() {
+  const cont = document.getElementById("listaLibros");
+  const datos = await cargar("contenido/libros.json");
+  const lista = datos && datos.libros ? datos.libros.filter(l => l.titulo) : [];
+  if (!lista.length) {
+    cont.innerHTML = '<p class="cargando">Pronto habrá nuevos libros ✦</p>';
+    return;
+  }
+  cont.innerHTML = lista.map(l => {
+    const pdf = enlaceSeguro(l.pdf) ? encodeURI(l.pdf) : "";
+    return `
+    <article class="tarjeta">
+      ${l.imagen ? `<img src="${encodeURI(l.imagen)}" alt="${escapar(l.titulo)}" loading="lazy">` : ""}
+      <div class="tarjeta-cuerpo">
+        <h3>${escapar(l.titulo)}</h3>
+        ${l.autor ? `<div class="fecha">${escapar(l.autor)}</div>` : ""}
+        ${aParrafos(l.descripcion)}
+        ${pdf ? `<a class="boton" style="margin-top:12px;padding:10px 26px;font-size:.95rem" href="${pdf}" target="_blank" rel="noopener">Leer PDF</a>` : ""}
+      </div>
+    </article>`;
+  }).join("");
+} // ---------- Menú móvil y visor ----------
+
 document.getElementById("menuBoton").addEventListener("click", () => {
   document.getElementById("menu").classList.toggle("abierto");
 });
